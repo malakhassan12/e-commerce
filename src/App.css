@@ -1,4 +1,4 @@
-.App {
+/* .App {
   text-align: center;
 }
 
@@ -35,4 +35,153 @@
   to {
     transform: rotate(360deg);
   }
+} */
+
+@font-face {
+  font-family: "MyFont";
+  src: url("/public/fonts/Libertinus_Serif/LibertinusSerif-Regular.ttf")
+    format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* =================================== Nav ======================================*/
+.nav-item {
+  display: inline-block;
+}
+
+.nav-item::after,
+.nav-item::before {
+  content: "";
+  position: absolute;
+  height: 4%;
+  background-color: black;
+  width: 0;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-item::after {
+  top: 0;
+  left: 0;
+}
+
+.nav-item::before {
+  bottom: 0;
+  right: 0;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+.nav-item:hover::before {
+  width: 100%;
+}
+/* =================================== Footer ======================================*/
+.footerA {
+  color: black;
+  text-decoration: none;
+}
+.footerA:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =================================== Home ======================================*/
+
+.image-container {
+  position: relative;
+  transition: 0.5s;
+}
+.wish-cart {
+  padding: 1rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  gap: 1rem;
+}
+
+.hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.product-item:hover .wish-cart {
+  opacity: 1;
+}
+.product-item:hover .hover-img {
+  opacity: 1;
+}
+
+.product-item:hover .default-img {
+  opacity: 0;
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* =================================== Blog ======================================*/
+
+.myBlog {
+  font-family: "Poppins", sans-serif;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+}
+
+.myBlog div {
+  border-radius: 12px;
+  padding: 0.7rem;
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  background-color: rgba(0, 0, 0, 0.35); /* شادو خفيف على الصورة */
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.myBlog div:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.myBlog div p {
+  font-size: 0.8rem !important;
+  margin: 0;
+}
+
+.myBlog > p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: 0.7rem;
+  color: #555;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.myBlog > p:hover {
+  color: #e67e22; /* لون جميل عند الهوفر */
+}
+
+/* =================================== About ======================================*/
+
+.about {
+  position: relative;
+  overflow: hidden;
+}
+.about:hover .about-p {
+  bottom: 0;
+}
+.about-p {
+  transition: 0.3s;
+  bottom: 100%;
+  position: absolute;
+  font-weight: 400;
+  padding: 1rem;
 }
